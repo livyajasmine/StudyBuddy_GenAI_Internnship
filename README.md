@@ -1,2 +1,2 @@
 # StudyBuddy_GenAI_Internnship
-StudyBuddy is an AI-powered study assistant built using Python and the Groq LLM API. It helps students understand academic topics through interactive AI conversations, subject-based explanations, and instant question answering. Developed as part of the SkillMe Generative AI Internship.
+StudyBuddy is a Gemini-powered AI study assistant that evolves from a simple CLI chatbot into a memory-enabled, RAG-powered Streamlit application, featuring context-aware conversations, personalized learning support, safety guardrails, and automated evaluation.
