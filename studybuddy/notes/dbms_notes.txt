@@ -1,0 +1,31 @@
+DBMS Study Notes - College Revision Guide
+
+1. Introduction to DBMS
+A Database Management System (DBMS) is software that lets users define, create, store, query, and maintain databases safely. Unlike flat files, a DBMS reduces data redundancy, enforces consistency, supports concurrent multi-user access, and provides backup and recovery mechanisms. Popular relational DBMS products include PostgreSQL, MySQL, Oracle, and SQLite.
+
+2. Keys in Relational Databases
+A Super Key is any set of attributes that uniquely identifies a row in a table. A Candidate Key is a minimal super key with no redundant attributes. The Primary Key is the chosen candidate key used to uniquely identify each tuple and cannot contain NULL values. A Foreign Key is an attribute in one table that references the primary key of another table, enforcing referential integrity between related records.
+
+3. Database Normalization
+Normalization organizes tables to reduce redundancy and prevent insertion, update, and deletion anomalies.
+- First Normal Form (1NF): Every column holds atomic (indivisible) values, and there are no repeating groups or multi-valued attributes.
+- Second Normal Form (2NF): The table is in 1NF and every non-prime attribute is fully functionally dependent on the entire primary key, eliminating partial dependency.
+- Third Normal Form (3NF): The table is in 2NF and there is no transitive dependency of non-prime attributes on the primary key. In short, every non-key column must depend only on the primary key, not on another non-key column.
+- Boyce-Codd Normal Form (BCNF): A stricter version of 3NF where for every non-trivial functional dependency X -> Y, X must be a super key.
+
+4. Transactions and ACID Properties
+A transaction is a single logical unit of work that reads or modifies database data. Every reliable relational database guarantees ACID properties:
+- Atomicity: All operations of a transaction succeed together or none of them take effect (all-or-nothing execution).
+- Consistency: A transaction moves the database from one valid state to another, preserving all constraints and rules.
+- Isolation: Concurrent transactions execute as if they were running sequentially, preventing dirty reads and interference.
+- Durability: Once a transaction is committed, its changes survive power failures or system crashes using logs such as write-ahead logging.
+
+5. SQL Joins
+Joins combine rows from two or more tables based on a related column.
+- INNER JOIN returns only rows that have matching values in both tables.
+- LEFT JOIN returns all rows from the left table and matching rows from the right table; unmatched right columns appear as NULL.
+- RIGHT JOIN returns all rows from the right table and matching rows from the left table.
+- FULL OUTER JOIN returns all rows when there is a match in either table, filling missing sides with NULL.
+
+6. Indexing
+An index is an auxiliary data structure, commonly a B+ Tree or Hash index, built on table columns to speed up SELECT queries and WHERE/JOIN lookups. While indexes dramatically reduce read latency by avoiding full table scans, they add extra storage overhead and slightly slow down INSERT, UPDATE, and DELETE operations because the index must also be updated.
